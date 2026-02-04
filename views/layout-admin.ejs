@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title : 'GameHub' %></title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-glass sticky-top mb-4">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="/dashboard">
+                <i class="bi bi-joystick text-primary"></i>
+                <span>Game<span class="fw-light">Collection</span></span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="d-flex align-items-center gap-3">
+                    <% if (user) { %>
+                        <div class="d-flex align-items-center gap-2 bg-white px-3 py-1 rounded-pill shadow-sm border">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px;">
+                                <i class="bi bi-person-fill small"></i>
+                            </div>
+                            <span class="small fw-medium text-secondary"><%= user.email.split('@')[0] %></span>
+                        </div>
+                        <a href="/logout" class="btn btn-sm btn-outline-danger rounded-pill px-3 transition-hover" title="Cerrar Sesión">
+                            <i class="bi bi-box-arrow-right"></i>
+                        </a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container flex-grow-1 animate__animated animate__fadeIn">
+        <%- body %>
+    </main>
+
+    <footer class="text-center py-4 mt-5 text-muted small opacity-50">
+        <p class="mb-0">Designed for Reto DIW &copy; 2024</p>
+    </footer>
+
+    <%- include('partials/game-form-modal') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const gameModal = document.getElementById('modalJuego');
+        if (gameModal) {
+            gameModal.addEventListener('show.bs.modal', event => {
+                const button = event.relatedTarget;
+                const action = button.getAttribute('data-action');
+                
+                const form = document.getElementById('formJuego');
+                const modalTitle = document.getElementById('modalTitle');
+                
+                // Referencias a los inputs
+                const inputId = document.getElementById('gameId');
+                const inputTitulo = document.getElementById('titulo');
+                const inputPlataforma = document.getElementById('plataforma');
+                const inputGenero = document.getElementById('genero');
+                const inputEstado = document.getElementById('estado');
+
+                if (action === 'edit') {
+                    // MODO EDICIÓN
+                    modalTitle.innerHTML = '<i class="bi bi-pencil-square me-2"></i>Editar Videojuego';
+                    form.action = '/videojuegos/editar';
+                    
+                    // Rellenar datos
+                    inputId.value = button.getAttribute('data-id');
+                    inputTitulo.value = button.getAttribute('data-titulo');
+                    inputPlataforma.value = button.getAttribute('data-plataforma');
+                    inputGenero.value = button.getAttribute('data-genero');
+                    inputEstado.value = button.getAttribute('data-estado');
+                } else {
+                    // MODO CREACIÓN
+                    modalTitle.innerHTML = '<i class="bi bi-joystick me-2"></i>Nuevo Juego';
+                    form.action = '/videojuegos/crear';
+                    form.reset();
+                    inputId.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
