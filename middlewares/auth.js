@@ -6,5 +6,4 @@ const auth = (req, res, next) => {
     }
 };
 
-// OJO: Aquí NO pongas { auth }. Tiene que ser solo auth.
 module.exports = auth;

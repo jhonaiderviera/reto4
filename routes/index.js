@@ -34,15 +34,15 @@ router.post('/login', function(req, res) {
   console.log('Resultado de búsqueda en BD:', user);
 
   if (user) {
-      if (user.password == password) { // Usamos == por si hay diferencia de tipos string/int
-          console.log('✅ LOGIN CORRECTO');
+      if (user.password == password) { 
+          console.log('LOGIN CORRECTO');
           req.session.user = user;
           return res.redirect('/dashboard');
       } else {
-          console.log('❌ CONTRASEÑA INCORRECTA. Se esperaba:', user.password);
+          console.log('CONTRASEÑA INCORRECTA. Se esperaba:', user.password);
       }
   } else {
-      console.log('❌ USUARIO NO ENCONTRADO');
+      console.log('USUARIO NO ENCONTRADO');
   }
   console.log('------------------------------------------------');
   // --- DEBUG DE LOGIN (FIN) ---

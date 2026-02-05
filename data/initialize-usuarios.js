@@ -8,7 +8,6 @@ module.exports = (db) => {
     `;
     db.prepare(sql).run();
 
-    // Usuario admin por defecto
     const count = db.prepare('SELECT count(*) as total FROM usuarios').get();
     if(count.total === 0){
         db.prepare('INSERT INTO usuarios (email, password) VALUES (?, ?)').run('admin@test.com', 'admin');

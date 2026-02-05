@@ -71,18 +71,15 @@
                 const inputEstado = document.getElementById('estado');
 
                 if (action === 'edit') {
-                    // MODO EDICIÓN
                     modalTitle.innerHTML = '<i class="bi bi-pencil-square me-2"></i>Editar Videojuego';
                     form.action = '/videojuegos/editar';
                     
-                    // Rellenar datos
                     inputId.value = button.getAttribute('data-id');
                     inputTitulo.value = button.getAttribute('data-titulo');
                     inputPlataforma.value = button.getAttribute('data-plataforma');
                     inputGenero.value = button.getAttribute('data-genero');
                     inputEstado.value = button.getAttribute('data-estado');
                 } else {
-                    // MODO CREACIÓN
                     modalTitle.innerHTML = '<i class="bi bi-joystick me-2"></i>Nuevo Juego';
                     form.action = '/videojuegos/crear';
                     form.reset();

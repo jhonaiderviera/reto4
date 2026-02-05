@@ -4,7 +4,6 @@ class UsuarioDAO {
     }
 
     findByEmail(email) {
-        // Busca un usuario por su email
         const stmt = this.db.prepare("SELECT * FROM usuarios WHERE email = ?");
         return stmt.get(email);
     }
