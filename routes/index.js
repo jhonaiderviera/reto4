@@ -86,6 +86,9 @@ router.post('/videojuegos/crear', authMiddleware, function(req, res) {
         videojuegoDAO.create(titulo, plataforma, genero, estado, req.session.user.id);
     }
     
+    if (req.headers.accept && req.headers.accept.includes('application/json')) {
+        return res.json({ success: true });
+    }
     res.redirect('/dashboard');
 });
 
@@ -94,6 +97,9 @@ router.post('/videojuegos/editar', authMiddleware, function(req, res) {
     
     videojuegoDAO.update(id, titulo, plataforma, genero, estado, req.session.user.id);
     
+    if (req.headers.accept && req.headers.accept.includes('application/json')) {
+        return res.json({ success: true });
+    }
     res.redirect('/dashboard');
 });
 
